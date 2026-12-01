@@ -18,7 +18,7 @@ abstract class DayBase
 
     /**
      * @param string[] $input
-     * @return int
+     * @return string
      */
-    abstract public function solve(array $input): int;
+    abstract public function solve(array $input): string;
 }

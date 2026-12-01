@@ -1,0 +1,56 @@
+{
+  "name": "ewald/advent-of-code2026",
+  "autoload": {
+    "psr-4": {
+      "Ewald\\AdventOfCode2026\\": "src/",
+      "Ewald\\AdventOfCode2026\\Tests\\": "tests/"
+    }
+  },
+  "authors": [
+    {
+      "name": "Ewald Börger",
+      "email": "ewald.borger@novoserve.com"
+    }
+  ],
+  "require-dev": {
+    "php": "8.4",
+    "carthage-software/mago": "^1.62",
+    "phpunit/phpunit": "^12.5"
+  },
+  "config": {
+    "allow-plugins": {
+      "carthage-software/mago": true
+    },
+    "platform": {
+      "php": "8.4"
+    }
+  },
+  "scripts": {
+    "code:baselines": [
+      "mago lint --generate-baseline",
+      "mago analyze --generate-baseline"
+    ],
+    "code:check:lint": "mago lint",
+    "code:check:analyze": "mago analyze",
+    "code:check:style": "mago format --dry-run",
+    "code:check": [
+      "@code:check:lint",
+      "@code:check:analyze",
+      "@code:check:style"
+    ],
+    "code:fix:lint": "mago lint --fix",
+    "code:fix:analyze": "mago analyze --fix",
+    "code:fix:style": "mago format",
+    "code:fix": [
+      "@code:fix:lint",
+      "@code:fix:analyze",
+      "@code:fix:style"
+    ],
+    "test:all": [
+      "@code:fix",
+      "@code:check",
+      "@test:unit"
+    ],
+    "test:unit": "phpunit --configuration phpunit.dist.xml --testdox"
+  }
+}
